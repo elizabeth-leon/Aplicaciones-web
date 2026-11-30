@@ -1,0 +1,4 @@
+/* Estilos generales de la aplicación */
+body { background: #f5f8fb; color: #233347; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+app-root { display: flex; flex-direction: column; min-height: 100vh; }
+.contenido-principal { flex: 1; }

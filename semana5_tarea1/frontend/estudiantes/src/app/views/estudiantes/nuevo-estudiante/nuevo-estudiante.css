@@ -1,0 +1,7 @@
+.formulario-estudiantes { border: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 30px #18324b15 !important; }
+.card-header { background: #183652; padding: 20px 25px; }
+.card-body { padding: 28px; }
+.form-label { font-weight: 600; color: #28455f; }
+.btn-primary { background: #087e87; border-color: #087e87; }
+.btn-primary:hover { background: #06656c; border-color: #06656c; }
+.form-control:focus { border-color: #087e87; box-shadow: 0 0 0 .2rem #087e8726; }

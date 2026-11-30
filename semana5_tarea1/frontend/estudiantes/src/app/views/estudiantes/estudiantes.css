@@ -1,0 +1,14 @@
+.panel-estudiantes { background: white; padding: 28px; border-radius: 16px; box-shadow: 0 8px 30px #18324b12; }
+h1 { color: #183652; }
+.etiqueta { letter-spacing: .12em; font-size: .72rem; font-weight: 750; color: #0b7d88; }
+.tabla-contenedor { border: 1px solid #dfebf1; border-radius: 11px; }
+.table thead th { background: #eaf2f8; color: #183652; font-weight: 650; padding: 14px 12px; white-space: nowrap; }
+.table tbody td { padding: 14px 12px; }
+.btn-accion { background: #087e87; color: white; padding: 11px 18px; font-weight: 650; }
+.btn-accion:hover { background: #06656c; color: white; }
+.btn-editar { border: 1px solid #bf8731; color: #855912; }
+.btn-editar:hover { background: #f9eedb; }
+.btn-eliminar { border: 1px solid #bd5b62; color: #a5343d; }
+.btn-eliminar:hover { background: #f9e8ea; }
+.resumen-registros { color: #607184; font-size: .9rem; }
+@media (max-width: 600px) { .panel-estudiantes { padding: 16px; } }

@@ -1,0 +1,3 @@
+.barra-principal { background: #17324d; box-shadow: 0 2px 12px #10293d1c; }
+.barra-principal .nav-link { opacity: .88; }
+.barra-principal .nav-link:hover { opacity: 1; text-decoration: underline; }
