@@ -1,0 +1,16 @@
+@base = http://localhost:5088
+### 1. Obtener token CSRF (copiar token y cookie al cliente de pruebas)
+GET {{base}}/api/auth/csrf
+### 2. Comprobar que una ruta protegida responde 401 si no hay sesión
+GET {{base}}/api/auth/session
+### 3. Login: enviar la cookie antifalsificación obtenida en paso 1 y cabecera X-CSRF-TOKEN.
+POST {{base}}/api/auth/login
+Content-Type: application/json
+X-CSRF-TOKEN: PEGAR_TOKEN
+Cookie: AntiforgeryAngularNET=PEGAR_COOKIE
+
+{"usuario":"demo","contrasena":"PEGAR_CLAVE_CONFIGURADA"}
+### 4. Con cookie de sesión recibida del login debe responder 200.
+GET {{base}}/api/auth/session
+Cookie: SesionAngularNET=PEGAR_COOKIE_SESION
+### 5. Probar credenciales inválidas -> 401 (con nuevo CSRF válido)

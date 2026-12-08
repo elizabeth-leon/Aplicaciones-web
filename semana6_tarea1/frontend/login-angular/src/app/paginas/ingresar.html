@@ -1,0 +1,9 @@
+<section class="tarjeta acceso"><div class="eyebrow">SEGURIDAD DE ACCESO</div><h1>Iniciar sesión</h1><p class="subtitulo">Ingresa tus credenciales para acceder al panel protegido.</p>
+<form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+<label for="usuario">Usuario</label><input id="usuario" formControlName="usuario" autocomplete="username" placeholder="Tu usuario" aria-describedby="errorUsuario" />
+<small id="errorUsuario" class="error" *ngIf="formulario.controls.usuario.touched && formulario.controls.usuario.invalid">Ingresa un usuario de al menos 3 caracteres.</small>
+<label for="contrasena">Contraseña</label><input id="contrasena" formControlName="contrasena" type="password" autocomplete="current-password" placeholder="Tu contraseña" aria-describedby="errorClave" />
+<small id="errorClave" class="error" *ngIf="formulario.controls.contrasena.touched && formulario.controls.contrasena.invalid">La contraseña debe tener al menos 6 caracteres.</small>
+<div *ngIf="mensaje()" role="alert" class="alerta">{{ mensaje() }}</div>
+<button type="submit" [disabled]="formulario.invalid || ocupado()">{{ ocupado() ? 'Validando...' : 'Ingresar' }}</button>
+</form></section>
