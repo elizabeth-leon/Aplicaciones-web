@@ -1,0 +1,73 @@
+<section class="contenedor-listado">
+  <h2>Listado de facturas</h2>
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <table class="tabla" aria-label="Listado de facturas">
+    <thead><tr><th>ID</th><th>Número de factura</th><th>Fecha</th><th>Cliente</th><th>Subtotal</th><th>IVA</th><th>Total</th><th>Acciones</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let factura of facturas">
+        <td>{{ factura.id_factura }}</td>
+        <td>{{ factura.numero_factura }}</td>
+        <td>{{ factura.fecha_emision }}</td>
+        <td>{{ factura.cliente }}</td>
+        <td>{{ factura.subtotal | currency:'USD' }}</td>
+        <td>{{ factura.iva | currency:'USD' }}</td>
+        <td>{{ factura.total | currency:'USD' }}</td>
+        <td class="acciones">
+          <button type="button" class="btn-ver" (click)="verFactura(factura.id_factura)" [disabled]="cargando">Ver</button>
+          <button type="button" class="btn-pdf" (click)="descargarPDF(factura.id_factura)" [disabled]="cargando">Descargar PDF</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section *ngIf="seleccionada as f" class="area-vista">
+  <div class="controles-vista"><h2>Factura {{ f.numero_factura }}</h2><button type="button" (click)="imprimir()">Imprimir factura</button></div>
+  <article class="hoja-factura" id="reporte-factura">
+    <div class="bloques-superiores">
+      <div class="identidad">
+        <img class="logo" src="/logo-tecnostore.svg" alt="TECNO STORE" />
+        <div class="caja datos-empresa">
+          <strong>{{ f.empresa }}</strong>
+          <p><b>Dirección:</b> {{ f.direccion_matriz }}</p>
+          <p><b>Teléfono:</b> {{ empresaSeleccionada?.telefono || 'No registrado' }}</p>
+          <p><b>Correo:</b> {{ empresaSeleccionada?.correo || 'No registrado' }}</p>
+          <p><b>Obligado a llevar contabilidad:</b> {{ empresaSeleccionada?.obligado_contabilidad || 'No registrado' }}</p>
+        </div>
+      </div>
+      <div class="caja datos-factura">
+        <div><b>R.U.C.:</b> {{ f.ruc }}</div>
+        <h1>FACTURA</h1>
+        <div><b>No.:</b> {{ f.numero_factura }}</div>
+        <div><b>AMBIENTE:</b> {{ ambiente(empresaSeleccionada) }}</div>
+        <div><b>EMISIÓN:</b> {{ empresaSeleccionada?.tipo_emision || 'NORMAL' }}</div>
+        <div><b>FECHA:</b> {{ fecha(f.fecha_emision) }}</div>
+        <div class="campo-legal"><b>NÚMERO DE AUTORIZACIÓN</b><span>{{ f.numero_autorizacion || 'No registrado' }}</span></div>
+        <div class="campo-legal"><b>CLAVE DE ACCESO</b><span class="clave">{{ f.clave_acceso || 'No registrada' }}</span></div>
+      </div>
+    </div>
+    <div class="caja cliente">
+      <div><b>Razón social / Nombres y apellidos:</b> {{ f.cliente }}</div>
+      <div><b>Identificación:</b> {{ f.identificacion }}</div>
+      <div><b>Fecha emisión:</b> {{ fecha(f.fecha_emision) }}</div>
+      <div><b>Dirección:</b> {{ f.direccion_cliente || 'No registrada' }}</div>
+    </div>
+    <table class="tabla-documento"><thead><tr><th>Cód. principal</th><th>Cód. auxiliar</th><th>Cant.</th><th>Descripción</th><th>Precio unitario</th><th>Descuento</th><th>IVA</th><th>Precio total</th></tr></thead>
+      <tbody><tr *ngFor="let d of f.detalles"><td>P{{ codigo(d.id_producto) }}</td><td>—</td><td>{{ numero(d.cantidad) }}</td><td class="descripcion">{{ d.descripcion }}</td><td>{{ dinero(d.precio_unitario) }}</td><td>{{ dinero(d.descuento) }}</td><td>{{ numero(d.porcentaje_iva) }}%</td><td>{{ dinero(d.subtotal) }}</td></tr></tbody>
+    </table>
+    <div class="bloques-inferiores">
+      <div>
+        <div class="caja adicional"><h3>INFORMACIÓN ADICIONAL</h3><p><b>DIRECCIÓN:</b> {{ f.direccion_cliente || 'No registrada' }}</p><p><b>CORREO:</b> {{ f.correo_cliente || 'No registrado' }}</p></div>
+        <div class="caja pagos"><h3>FORMA DE PAGO</h3><table><thead><tr><th>Forma de pago</th><th>Valor</th><th>Plazo</th></tr></thead><tbody><tr *ngFor="let p of f.pagos"><td>{{ p.forma_pago }}</td><td>{{ dinero(p.valor) }}</td><td>{{ p.plazo }} {{ p.unidad_tiempo }}</td></tr></tbody></table></div>
+      </div>
+      <table class="tabla-totales"><tbody>
+        <tr><th>SUBTOTAL {{ porcentajeIVA(f) }}%</th><td>{{ dinero(f.subtotal_gravado) }}</td></tr>
+        <tr><th>SUBTOTAL 0%</th><td>{{ dinero(f.subtotal_0) }}</td></tr>
+        <tr><th>SUBTOTAL SIN IMPUESTOS</th><td>{{ dinero(f.subtotal) }}</td></tr>
+        <tr><th>TOTAL DESCUENTO</th><td>{{ dinero(f.descuento) }}</td></tr>
+        <tr><th>IVA {{ porcentajeIVA(f) }}%</th><td>{{ dinero(f.iva) }}</td></tr>
+        <tr><th>PROPINA</th><td>{{ dinero(f.propina) }}</td></tr>
+        <tr class="total"><th>VALOR TOTAL</th><td>{{ dinero(f.total) }}</td></tr>
+      </tbody></table>
+    </div>
+  </article>
+</section>

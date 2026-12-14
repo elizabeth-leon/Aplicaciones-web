@@ -1,0 +1,14 @@
+.inicio-contenedor { max-width:1050px; margin:42px auto; padding:0 22px; font-family:Arial,Helvetica,sans-serif; color:#183047; }
+.bienvenida { border:1px solid #c8e7f4; border-top:5px solid #008dc9; border-radius:7px; padding:42px; display:flex; align-items:center; justify-content:space-between; gap:32px; background:#f3faff; }
+.presentacion { max-width:650px; }
+.etiqueta { color:#007eb5; font-weight:bold; letter-spacing:1.5px; font-size:13px; margin:0 0 14px; }
+.bienvenida h1 { font-size:30px; line-height:1.25; margin:0 0 16px; }
+.descripcion { font-size:16px; color:#486173; line-height:1.6; margin:0 0 24px; }
+.boton-facturas { display:inline-block; background:#008dc9; color:white; padding:12px 23px; border-radius:4px; text-decoration:none; font-size:15px; font-weight:600; }
+.boton-facturas:hover { background:#0075ab; }
+.logo { width:255px; max-width:37%; height:auto; }
+.descripcion-modulo { padding:22px 4px; }
+.descripcion-modulo h2 { font-size:19px; margin:0 0 10px; }
+.descripcion-modulo p { color:#486173; font-size:15px; line-height:1.6; margin:0; }
+@media (max-width:680px) { .inicio-contenedor { margin:22px auto; padding:0 13px; } .bienvenida { flex-direction:column-reverse; align-items:flex-start; padding:24px; } .bienvenida h1 { font-size:24px; } .logo { max-width:80%; width:210px; } }
+@media print { .inicio-contenedor { display:none; } }
