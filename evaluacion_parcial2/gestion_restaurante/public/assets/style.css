@@ -1,0 +1,102 @@
+:root{--ink:#182d4b;--muted:#61738d;--green:#2362b2;--line:#dfe7f2;--back:#f3f6fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--back);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}.app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}aside{background:#122e53;color:#d9e6f7;padding:26px 18px;display:flex;flex-direction:column;gap:18px}.brand{color:#fff;font-size:19px;font-weight:750;display:flex;align-items:center;gap:10px}.brand-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#79b3ff;color:#122e53;font-size:21px}.sidebar-label{font-size:10px;letter-spacing:1.5px;font-weight:700;opacity:.7;margin-top:20px}nav{display:grid;gap:6px}nav a{color:#d9e6f7;padding:10px 13px;border-radius:8px;font-weight:600}nav a.active,nav a:hover{background:#264d7e;color:white;text-decoration:none}.side-footer{margin-top:auto;font-weight:600;font-size:12px}.side-footer small{opacity:.75;font-weight:400}main{padding:32px;min-width:0;max-width:1500px;width:100%;margin:auto;align-self:start}header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:750;color:var(--muted);margin:0 0 3px}h1{font-size:32px;letter-spacing:-1.2px;margin:0;line-height:1.2}h2{font-size:18px;margin:0 0 16px;letter-spacing:-.35px}.welcome{padding:25px 29px;background:#e5efff;border:1px solid #cddff8;border-radius:13px;margin-bottom:18px}.welcome h2{font-size:23px;margin:0}.welcome p{margin:5px 0 0;color:#526989}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:18px;box-shadow:0 2px 9px #182b2305}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stat{display:grid;gap:5px}.stat strong{font-size:36px;line-height:1.2}.stat span,.desc{color:var(--muted)}.stat a{font-size:13px;font-weight:650}.button,button{border:1px solid #d5e0ed;background:white;color:var(--ink);padding:9px 13px;border-radius:8px;font:600 13px/1.3 system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap}.button:hover,button:hover{background:#edf4fc;text-decoration:none}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#194b8d;color:white}.danger{color:#a73030;border-color:#eed8d8}.small{padding:6px 10px;font-size:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}.wide{grid-column:1/-1}label{display:grid;gap:5px;font-weight:650;font-size:13px}input,textarea,select{padding:9px 11px;border:1px solid #cbd8ea;border-radius:7px;background:white;color:var(--ink);font:inherit;min-width:0;width:100%}textarea{resize:vertical;min-height:70px}input:focus,select:focus,textarea:focus{outline:2px solid #92bafa;outline-offset:1px}.check{display:flex;align-items:center;gap:8px}.check input{width:16px}.actions,.row-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.actions{justify-content:flex-end}.row-actions form{margin:0}.row-actions select{width:auto;font-size:12px}.row-actions h2{margin:0}.table-wrap{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;text-align:left;min-width:510px}th{font-size:12px;background:#f3f6fb;color:var(--muted);font-weight:700}th,td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:none}.pill{font-size:11px;font-weight:700;padding:4px 8px;background:#e9f0fa;border-radius:20px;white-space:nowrap}.pill.yes{background:#def3e7;color:#166549}.pill.no{background:#f5e5e1;color:#a24030}.empty{text-align:center;color:var(--muted);padding:22px}.alert{padding:11px 14px;border-radius:8px;margin-bottom:16px}.success{background:#ddefe2;color:#195e39}.error{background:#fce3df;color:#922e27}.qty{max-width:95px}.desc{display:block;font-size:12px}.order-total{display:flex;align-items:center;justify-content:space-between;padding-top:18px;gap:14px}.order-total strong{font-size:23px;margin-left:8px}#orden-form>label{max-width:420px;margin-bottom:14px}@media(max-width:850px){.app{grid-template-columns:1fr}aside{padding:14px;gap:8px}.sidebar-label,.side-footer{display:none}nav{display:flex;overflow:auto}nav a{padding:7px 10px}main{padding:18px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:28px}}@media(max-width:550px){.fields,.stats{grid-template-columns:1fr}header{align-items:flex-start}h1{font-size:26px}.card{padding:15px}.eyebrow{font-size:9px}.welcome{padding:18px}.stat{margin-bottom:0}}
+
+
+/* Panel de inicio */
+.brand-icon{background:#d8e9ff;color:#163861;font-size:20px}
+aside nav{margin-top:22px}
+.card{box-shadow:0 3px 14px #142d4b08}
+.dashboard-overview{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-bottom:22px;min-width:0}
+.dashboard-metrics{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+.metric-card{background:white;border:1px solid var(--line);border-left:4px solid #84aee6;border-radius:12px;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;color:var(--ink);box-shadow:0 3px 14px #142d4b08}
+.metric-card:hover{background:#f9fbff;border-color:#99b8e5;text-decoration:none}
+.metric-card:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #7eb3ff;outline-offset:3px}
+.metric-card div{display:grid;gap:3px}
+.metric-card span{color:var(--muted);font-weight:600;font-size:14px}
+.metric-card strong{font-size:30px;line-height:1.15}
+.metric-card .metric-arrow{display:grid;place-items:center;background:#edf4ff;color:#2362b2;border-radius:50%;width:34px;height:34px;font-size:22px}
+.dashboard-food{width:100%;height:100%;min-height:300px;max-height:340px;display:block;object-fit:cover;object-position:center 55%;border-radius:12px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.section-heading h2{margin:0}
+.section-heading a{font-size:13px;font-weight:600}
+.status-pending{background:#fff2d7;color:#805300}
+.status-preparing{background:#e3edff;color:#234f9d}
+.status-delivered{background:#def3e7;color:#166549}
+.status-cancelled{background:#f5e5e1;color:#a24030}
+@media(max-width:850px){aside nav{margin-top:0}}
+@media(max-width:650px){.dashboard-overview{grid-template-columns:1fr}.dashboard-food{height:190px;min-height:0;order:-1}.section-heading{flex-wrap:wrap}.metric-card{padding:13px 17px}}
+
+/* Tarjetas horizontales y fotografía de portada */
+.stat{border-top:3px solid #84aee6}
+/* Carta y carrito de pedidos */
+.menu-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.menu-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.menu-tabs a{padding:10px 14px;border:1px solid #dfe7f2;border-radius:9px;background:#fff;color:#61738d;font-size:14px;font-weight:650}
+.menu-tabs a.selected{background:#e4edfe;border-color:#b9d1f4;color:#2362b2}
+.menu-shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,310px);gap:18px;align-items:start}
+.food-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.food-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 10px #182d4b08}
+.food-card img{display:block;width:100%;height:165px;object-fit:cover}
+.food-info{padding:15px}
+.food-info h2{font-size:18px;margin:0 0 5px}
+.food-info p{font-size:13px;color:var(--muted);margin:0 0 15px;min-height:40px}
+.food-price{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.food-price strong{font-size:24px;color:#182d4b}
+.shopping-cart{position:sticky;top:20px}
+.shopping-cart h2{display:flex;align-items:center;justify-content:space-between;font-size:19px}
+.cart-count,#cart-badge{font-size:12px;color:#2362b2;background:#e4edfe;border-radius:20px;padding:3px 8px}
+#cart-items{margin:16px 0;min-height:50px}
+.cart-empty{font-size:14px;color:#61738d;text-align:center;padding:18px 0}
+.cart-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.quantity-controls{display:flex;gap:9px;align-items:center}
+.quantity-controls button{width:28px;height:28px;padding:0;font-size:17px}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin:20px 0 16px;padding-top:14px;border-top:1px solid var(--line)}
+.cart-total strong{font-size:26px}
+.confirm-cart{width:100%;padding:12px;display:block}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(min-width:1350px){.food-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:950px){.menu-shop{grid-template-columns:1fr}.shopping-cart{position:static}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.food-grid{grid-template-columns:1fr}.menu-toolbar{align-items:flex-start;flex-wrap:wrap}.food-card img{height:195px}}
+
+/* Página informativa de LA FOGATA y fotografías de la carta */
+.brand-icon{font-size:15px;font-weight:800;letter-spacing:-.5px}
+.brand-active{border-radius:8px;outline:2px solid #7da6e1;outline-offset:5px}
+.restaurant-hero{background:#163863;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:14px;margin-bottom:22px;align-items:stretch}
+.restaurant-copy{padding:36px 38px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.restaurant-copy h2{font-size:42px;letter-spacing:1px;line-height:1.1;margin:0 0 10px}
+.restaurant-copy .restaurant-subtitle{font-size:20px;font-weight:650;color:#c8e0ff;margin:0 0 16px}
+.restaurant-copy p{font-size:15px;line-height:1.6;color:#eaf2ff;margin:0 0 24px;max-width:520px}
+.restaurant-hero>img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
+.restaurant-cta{background:#fff;color:#163863;border:0}
+.restaurant-cta:hover{background:#e8f1ff}
+.restaurant-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.restaurant-gallery a{border:1px solid var(--line);border-radius:11px;overflow:hidden;display:block;background:#fff;color:var(--ink)}
+.restaurant-gallery img{display:block;width:100%;height:170px;object-fit:cover}
+.restaurant-gallery strong{display:block;padding:12px 15px}
+.food-no-image{height:165px;display:grid;place-items:center;background:#e6edf7;color:#61738d;font-size:13px}
+.food-card{display:flex;flex-direction:column;height:100%}
+.food-info{display:flex;flex-direction:column;flex:1}
+.food-price{margin-top:auto}
+.food-grid{align-items:stretch}
+@media(max-width:700px){.restaurant-hero{grid-template-columns:1fr}.restaurant-copy{padding:26px}.restaurant-copy h2{font-size:34px}.restaurant-hero>img{height:230px;min-height:0}.restaurant-gallery{grid-template-columns:1fr}.restaurant-gallery img{height:200px}}
+
+.dashboard-banner {
+    width: 100%;
+    aspect-ratio: 1593 / 369;
+    overflow: hidden;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+.dashboard-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+}
+@media (max-width: 900px) {
+    .dashboard-banner { aspect-ratio: 3 / 1; }
+}
+@media (max-width: 550px) {
+    .dashboard-banner { aspect-ratio: 2 / 1; }
+}
